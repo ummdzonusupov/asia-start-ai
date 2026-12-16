@@ -5,7 +5,11 @@ import rehypeKatex from 'rehype-katex';
 import './index.css';
 
 const API_URL = (
+<<<<<<< HEAD
   import.meta.env.VITE_API_URL || 'https://asia-start-ai.vercel.app'
+=======
+  import.meta.env.VITE_API_URL || 'http://localhost:5000'
+>>>>>>> 6e58ae8 (Add Korean translator and restore classic UI)
 ).replace(/\/+$/, '');
 
 const SUBJECTS = [
@@ -22,7 +26,8 @@ const TRANSLATE_LANGUAGES = [
   { code: 'ru', label: 'Русский' },
   { code: 'en', label: 'Английский (English)' },
   { code: 'zh', label: 'Китайский (中文)' },
-  { code: 'ky', label: 'Кыргызский (Кыргызча)' }
+  { code: 'ky', label: 'Кыргызский (Кыргызча)' },
+  { code: 'ko', label: 'Корейский (한국어)' }
 ];
 
 const FORMULA_BUTTONS = [
@@ -151,7 +156,7 @@ function createInitialChats() {
         {
           id: 'msg-welcome-1',
           role: 'ai',
-          text: 'Привет! Я ИИ-помощник частной школы «Азия-Старт». Выбери тему, нажми кнопку с формулами 7–9 классов или задачами, воспользуйся переводчиком (английский, китайский, кыргызский) или напиши свой вопрос.'
+          text: 'Привет! Я ИИ-помощник частной школы «Азия-Старт». Выбери тему, нажми кнопку с формулами 7–9 классов или задачами, воспользуйся переводчиком (английский, китайский, кыргызский, корейский) или напиши свой вопрос.'
         }
       ]
     }
@@ -509,6 +514,7 @@ export default function App() {
       `Переведи текст с языка «${fromName}» на язык «${toName}».`,
       'Если в исходном тексте или переводе есть китайский язык, обязательно укажи иероглифы и пиньинь (с тонами).',
       'Если есть кыргызский язык, сохрани правильные буквы (ө, ү, ң).',
+      'Если есть корейский язык, укажи хангыль и романизацию (транскрипцию латиницей).',
       'Кратко поясни ключевые слова или особенности перевода для ученика 7–9 класса.',
       `Текст для перевода:\n"""${textToTranslate}"""`
     ].join('\n');
@@ -657,7 +663,7 @@ export default function App() {
                 className={`translator-toggle-btn ${translatorOpen ? 'active' : ''}`}
                 onClick={() => setTranslatorOpen((prev) => !prev)}
               >
-                Переводчик (EN / 中文 / KY)
+                Переводчик (EN / 中文 / KY / KO)
               </button>
 
               <select
@@ -731,7 +737,7 @@ export default function App() {
                 type="text"
                 value={sourceText}
                 onChange={(e) => setSourceText(e.target.value)}
-                placeholder="Введи слово или фразу на английском, китайском или кыргызском..."
+                placeholder="Введи слово или фразу на английском, китайском, кыргызском или корейском..."
                 className="translator-input"
               />
               <button
