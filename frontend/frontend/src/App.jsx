@@ -4,6 +4,10 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import './index.css';
 
+const API_URL = (
+  import.meta.env.VITE_API_URL || 'https://asia-start-ai.vercel.app'
+).replace(/\/+$/, '');
+
 const SUBJECTS = [
   'Общий вопрос',
   'Алгебра и Геометрия',
@@ -433,7 +437,7 @@ export default function App() {
     setLoading(true);
 
     try {
-      const response = await fetch('http://localhost:5000/api/ask', {
+      const response = await fetch(`${API_URL}/api/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: trimmed, subject: chosenSubject })
