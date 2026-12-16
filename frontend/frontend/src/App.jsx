@@ -5,11 +5,7 @@ import rehypeKatex from 'rehype-katex';
 import './index.css';
 
 const API_URL = (
-<<<<<<< HEAD
-  import.meta.env.VITE_API_URL || 'https://asia-start-ai.vercel.app'
-=======
   import.meta.env.VITE_API_URL || 'http://localhost:5000'
->>>>>>> 6e58ae8 (Add Korean translator and restore classic UI)
 ).replace(/\/+$/, '');
 
 const SUBJECTS = [
