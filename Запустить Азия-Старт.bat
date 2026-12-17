@@ -1,32 +1,23 @@
 @echo off
-chcp 65001 >nul
-title Азия-Старт ИИ-Помощник
-
 cd /d "%~dp0"
 
 if not exist "backend\server.js" (
-  echo [ОШИБКА] Не найден backend\server.js
+  echo [ERROR] backend\server.js not found
   pause
   exit /b 1
 )
 
 if not exist "frontend\frontend\dist\index.html" (
-  echo [ОШИБКА] Не найдена сборка frontend\frontend\dist\index.html
-  echo Сначала выполните npm run build в папке frontend\frontend.
+  echo [ERROR] frontend\frontend\dist\index.html not found
+  echo Run npm run build inside frontend\frontend first
   pause
   exit /b 1
 )
 
-echo Запуск бэкенда на http://localhost:5000 ...
-start "Asia-Start Backend" /min cmd /k "cd /d "%~dp0backend" && node server.js"
+echo Starting Backend on http://localhost:5000 ...
+start "Asia-Start Backend" cmd /k "cd /d "%~dp0backend" && node server.js"
 
 timeout /t 2 /nobreak >nul
 
-echo Запуск фронтенда на http://localhost:4173 ...
-start "Asia-Start Frontend" /min cmd /c "cd /d "%~dp0frontend\frontend" && npx vite preview --port 4173"
-
-timeout /t 2 /nobreak >nul
-
-echo Открываю браузер...
-start "" "http://localhost:4173"
-exit /b 0
+echo Starting Frontend...
+start "Asia-Start Frontend" cmd /k "cd /d "%~dp0frontend\frontend" && npx vite preview --host"

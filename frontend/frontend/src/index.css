@@ -1098,3 +1098,59 @@ body {
   background: #dc2626;
   border-color: #dc2626;
 }
+
+/* Удобное управление на интерактивной доске (крупные зоны нажатия) */
+button,
+select,
+input {
+  touch-action: manipulation;
+  min-height: 44px;
+}
+
+.quick-btn,
+.new-chat-btn,
+.expand-chat-btn,
+.translator-toggle-btn,
+.pinned-open-btn {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.quick-ask-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.quick-ask-input {
+  flex: 1;
+  min-width: 150px;
+  padding: 8px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  font-size: 13px;
+  outline: none;
+  background: #ffffff;
+}
+
+.quick-ask-input:focus {
+  border-color: #2563eb;
+}
+
+.quick-ask-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quick-ask-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

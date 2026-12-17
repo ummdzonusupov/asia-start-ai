@@ -174,6 +174,7 @@ export default function App() {
   const [activeChatId, setActiveChatId] = useState(() => chats[0].id);
   const [subject, setSubject] = useState(chats[0].subject || SUBJECTS[0]);
   const [question, setQuestion] = useState('');
+  const [quickQuestion, setQuickQuestion] = useState('');
   const [loading, setLoading] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -486,6 +487,13 @@ export default function App() {
     sendQuestion(question, subject);
   };
 
+  const handleQuickAsk = (e) => {
+    e.preventDefault();
+    if (!quickQuestion.trim() || loading) return;
+    sendQuestion(quickQuestion, subject);
+    setQuickQuestion('');
+  };
+
   const handleQuickAction = (item) => {
     setSubject(item.subject);
     sendQuestion(item.prompt, item.subject);
@@ -760,6 +768,23 @@ export default function App() {
                 {btn.label}
               </button>
             ))}
+
+            <form onSubmit={handleQuickAsk} className="quick-ask-form">
+              <input
+                type="text"
+                value={quickQuestion}
+                onChange={(e) => setQuickQuestion(e.target.value)}
+                placeholder="Быстрый вопрос..."
+                className="quick-ask-input"
+              />
+              <button
+                type="submit"
+                className="quick-ask-btn"
+                disabled={loading || !quickQuestion.trim()}
+              >
+                →
+              </button>
+            </form>
           </section>
         )}
 
